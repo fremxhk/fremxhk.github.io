@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PurlRow Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --card: #f3ece1;
+      --border: #dfd3c3;
+      --accent: #c45a3b;
+      --text: #2b211b;
+      --text-muted: #7d6e65;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1512;
+        --card: #251e1a;
+        --border: #3a302a;
+        --accent: #df7555;
+        --text: #f5efe6;
+        --text-muted: #b0a399;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; padding: 40px 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 36px 32px; }
+    h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .updated { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+    h2 { font-size: 18px; font-weight: 700; margin: 28px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p, li { font-size: 15px; margin-bottom: 12px; opacity: 0.92; }
+    ul { padding-left: 20px; margin-bottom: 16px; }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .nav-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-size: 14px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="nav-back">&larr; Back to Overview</a>
+    <h1>PurlRow Privacy Policy</h1>
+    <div class="updated">Last updated: November 2026</div>
+
+    <p>PurlRow is engineered with an offline-first, 100% on-device privacy model. We do not operate developer accounts, remote project servers, advertising trackers, or third-party analytics SDKs. Your knitting projects, linked row counters, gauge swatches, yarn stash, and needle inventory remain strictly on your device.</p>
+
+    <h2>1. On-Device Storage &amp; Apple Intelligence</h2>
+    <ul>
+      <li>Projects, repeat milestones, gauge measurements, and stash entries are stored locally in Apple SwiftData and UserDefaults on your device.</li>
+      <li>On compatible devices with Apple Intelligence enabled, PurlRow's Pattern &amp; Shaping Assistant runs locally via Apple's on-device Foundation Models framework (<code>SystemLanguageModel.default</code>). Prompts and project notes are never sent to external developer or third-party AI servers.</li>
+      <li>On devices without Apple Intelligence hardware support, PurlRow runs deterministic on-device pattern syntax and gauge math utilities completely offline.</li>
+    </ul>
+
+    <h2>2. Purchases &amp; Exports</h2>
+    <p>The optional one-time PurlRow Lifetime Pro unlock is processed exclusively by Apple via StoreKit 2. Project cards and notes are shared only when you explicitly tap Export or Share via the system iOS Share Sheet.</p>
+
+    <h2>3. Contact</h2>
+    <p>Questions or privacy requests: email <a href="mailto:fremxhk@gmail.com?subject=PurlRow%20Privacy">fremxhk@gmail.com</a>.</p>
+  </div>
+</body>
+</html>
