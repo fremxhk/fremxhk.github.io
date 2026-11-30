@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlazeCone Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #f7f3ee;
+      --card: #ede5db;
+      --border: #d8cdc0;
+      --accent: #1d4e89;
+      --text: #1f1b18;
+      --text-muted: #5c5249;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161311;
+        --card: #221d1a;
+        --border: #352d28;
+        --accent: #5b9bd5;
+        --text: #f4ede4;
+        --text-muted: #b8aca0;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; padding: 40px 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 36px 32px; }
+    h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .updated { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+    h2 { font-size: 18px; font-weight: 700; margin: 28px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p, li { font-size: 15px; margin-bottom: 12px; opacity: 0.92; }
+    ul { padding-left: 20px; margin-bottom: 16px; }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .nav-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-size: 14px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="nav-back">&larr; Back to Overview</a>
+    <h1>GlazeCone Privacy Policy</h1>
+    <div class="updated">Last updated: November 2026</div>
+
+    <p>GlazeCone is built with an offline-first, 100% on-device architecture for ceramicists, pottery studios, and classroom kilns. We do not operate developer accounts, remote databases, advertising SDKs, or third-party analytics trackers. Your ceramic pieces, clay shrinkage profiles, glaze recipes, and kiln firing schedules stay exclusively on your device.</p>
+
+    <h2>1. On-Device Data &amp; Apple Intelligence</h2>
+    <ul>
+      <li>Studio pieces, stage progress, glaze batch recipes, specific gravity measurements, and multi-segment kiln schedules are stored locally on your device using Apple SwiftData and UserDefaults.</li>
+      <li>On compatible devices with Apple Intelligence enabled, GlazeCone's Glaze Defect &amp; Ceramic Chemistry Coach runs locally via Apple's on-device Foundation Models framework (<code>SystemLanguageModel.default</code>). Studio notes are never transmitted to third-party cloud AI servers.</li>
+      <li>On devices without Apple Intelligence hardware support, GlazeCone executes deterministic ceramic chemistry diagnostics, inverse shrinkage equations, and Orton pyrometric cone heat-work lookups entirely offline.</li>
+    </ul>
+
+    <h2>2. Purchases &amp; Exports</h2>
+    <p>The optional one-time GlazeCone Lifetime Pro unlock (<code>io.github.fremxhk.glazecone.lifetime</code>) is processed exclusively by Apple via StoreKit 2 with Family Sharing enabled. Firing schedules and glaze recipe sheets are shared only when you explicitly tap Export or Share via the iOS Share Sheet.</p>
+
+    <h2>3. Contact</h2>
+    <p>Questions or privacy requests: email <a href="mailto:chkchkchkc@gmail.com?subject=GlazeCone%20Privacy">chkchkchkc@gmail.com</a>.</p>
+  </div>
+</body>
+</html>
