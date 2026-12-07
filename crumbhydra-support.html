@@ -3,81 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CrumbHydra Support &amp; FAQ</title>
+  <title>CrumbHydra Support</title>
   <style>
     :root {
-      color-scheme: light dark;
-      --bg: #f3f7f9;
-      --card: #e7eff4;
-      --border: #d0dee7;
-      --accent: #0a6370;
-      --text: #0f202b;
-      --text-muted: #486070;
+      --bg: #f8f1e4;
+      --card: #fffaef;
+      --border: #ddcdb7;
+      --accent: #923f28;
+      --text: #38251d;
+      --text-muted: #715747;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b141b;
-        --card: #13212c;
-        --border: #233746;
-        --accent: #2dd4bf;
-        --text: #eaf3f8;
-        --text-muted: #98b1c2;
+        --bg: #211c19;
+        --card: #2e2621;
+        --border: #514034;
+        --accent: #ffad7d;
+        --text: #f8ead6;
+        --text-muted: #c7b19a;
       }
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 40px 20px; background: var(--bg); color: var(--text); font: 1rem/1.65 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
-    main { max-width: 800px; margin: 0 auto; padding: clamp(20px, 5vw, 36px); background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
-    h1 { margin: 16px 0 4px; font-size: 1.75rem; line-height: 1.25; }
-    h2 { margin: 26px 0 12px; font-size: 1.125rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    p { margin: 0 0 12px; }
-    .header-detail { margin-bottom: 24px; color: var(--text-muted); }
-    ol, ul { margin: 0 0 12px; padding-left: 24px; }
-    a { color: var(--accent); text-underline-offset: 0.16em; }
-    code { overflow-wrap: anywhere; }
-    footer { margin-top: 28px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; padding: 40px 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 36px 32px; }
+    h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .updated { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+    h2 { font-size: 18px; font-weight: 700; margin: 28px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p, li { font-size: 15px; margin-bottom: 12px; opacity: 0.92; }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .nav-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-size: 14px; color: var(--text-muted); }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <a href="index.html">&larr; Back to Overview</a>
-      <h1>CrumbHydra Support &amp; FAQ</h1>
-      <p class="header-detail">CrumbHydra: Sourdough &amp; Levain<br>Baker's %, DDT &amp; Starter Log</p>
-    </header>
-
-    <h2>What does Free Forever include?</h2>
-    <ul>
-      <li>Save up to 2 dough formulas.</li>
-      <li>Calculate true hydration and use the mix-water temperature solver to target your desired dough temperature (DDT).</li>
-      <li>Plan bulk fermentation with the bulk fermentation curve.</li>
-      <li>Log unlimited starter feeds and bakes.</li>
-      <li>Share PNG formula cards, use the CrumbHydra widget, and read the offline baker guide.</li>
-    </ul>
-
-    <h2>What does CrumbHydra Lifetime Pro unlock?</h2>
-    <ul>
-      <li>Unlimited dough formulas and the full fermentation matrix.</li>
-      <li>Formula scaling from 1 to 24 loaves.</li>
-      <li>Baker's sheets exported as CSV or PDF.</li>
-    </ul>
-    <p>CrumbHydra Lifetime Pro (<code>io.github.fremxhk.crumbhydra.lifetime</code>) is an optional, one-time, non-consumable in-app purchase with a base price of $3.99 USD. The App Store shows your local price before you buy. Eligible family members can access Pro through Apple Family Sharing.</p>
-
-    <h2>How do I restore Lifetime Pro?</h2>
-    <ol>
-      <li>For your own purchase, sign in to the App Store with the Apple Account you used to buy Pro. For a shared purchase, use your own Apple Account in the purchaser's family group and check that Purchase Sharing is enabled.</li>
-      <li>Open CrumbHydra and tap <strong>Restore Purchases</strong>.</li>
-      <li>Follow any prompts from Apple, then check that Pro features are available.</li>
-    </ol>
-    <p>If Pro is still locked, contact CrumbHydra support or see <a href="https://support.apple.com/en-us/108096">Apple’s help with restoring in-app purchases</a>.</p>
-
-    <h2>How do I contact support?</h2>
-    <p>Email <a href="mailto:chkchkchkc@gmail.com?subject=CrumbHydra%20Support">chkchkchkc@gmail.com</a> with your app version, device model, iOS version, and a brief description of the issue.</p>
-
-    <footer>
-      <nav aria-label="Related pages">
-        <a href="crumbhydra-privacy.html">Privacy Policy</a> · <a href="crumbhydra-terms.html">Terms of Use</a>
-      </nav>
-    </footer>
+  <main class="container">
+    <h1>CrumbHydra Support</h1>
+    <p class="updated">Last updated December 7, 2026</p>
+<h2>Getting started</h2>
+    <p>Create or select a dough formula, then open Baker’s % &amp; DDT to check ingredient weights, true hydration, and mix-water temperature. Use Bulk &amp; Starter to estimate rise and log feeds. The Baker’s Bench widget has its own formula settings. Enter a main flour weight to replace the example.</p>
+    <h2>Lifetime Pro and exports</h2>
+    <p>The formula card shares as a PNG with or without Lifetime Pro. The optional one-time purchase adds unlimited formulas, batch scaling, the fermentation matrix, and CSV and printable PDF sheets. To recover an existing purchase, open Lifetime Pro and choose Restore Purchases using the account that owns the purchase.</p>
+    <h2>Contact</h2>
+    <p>Email Ho Kit Cheung at <a href="mailto:chkchkchkc@gmail.com?subject=CrumbHydra%20Support">chkchkchkc@gmail.com</a>. Include the app version, your device and system version, and a brief description. To report a Baker Coach reply, choose Report Inappropriate AI Output, review the text, and share it with Support.</p>
+    <nav aria-label="CrumbHydra information"><a href="crumbhydra-privacy.html">Privacy Policy</a> · <a href="crumbhydra-terms.html">Terms of Use</a></nav>
   </main>
 </body>
 </html>
