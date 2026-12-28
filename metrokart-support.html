@@ -1,26 +1,332 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MetroKart · Player support</title>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>MetroKart · Player support</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0a1019;color:#f5f7fc;font:17px/1.6 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-wrap:anywhere}
-.wrap{max-width:770px;margin:auto;padding:0 clamp(18px,5vw,40px)}nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:19px 0;font-size:15px}
-a{color:#e0ff48;text-underline-offset:.22em}a:focus-visible{outline:3px solid #9eeeff;outline-offset:4px}nav strong{font-size:22px;font-style:italic;letter-spacing:-.05em;font-weight:950}nav strong span,.tag{color:#e0ff48}nav{border-bottom:1px solid #364357}
-header{padding:clamp(30px,7vw,60px) 0 32px;border-bottom:3px solid #e0ff48}header p{font-size:1.14rem;max-width:36em}.tag{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:750}
-h1,h2{letter-spacing:-.035em;line-height:1.14}h1{font-size:clamp(34px,6vw,54px);margin:14px 0;font-weight:850;font-style:italic}section{padding:26px 0;border-bottom:1px solid #364357}
-h2{font-size:1.44rem;margin:0 0 15px}p,li,footer{color:#c7d3e6}strong{color:#fff}p{margin:0}p+p,li+li{margin-top:12px}ol{padding-left:1.4em}li::marker{color:#e0ff48;font-weight:750}footer{padding-bottom:36px}
-</style></head><body><div class="wrap">
-<nav aria-label="MetroKart"><strong>METRO<span>KART</span></strong><a href="metrokart-privacy.html">Privacy policy</a></nav>
-<header><p class="tag">Player support</p><h1>Ready for a lap?</h1><p>Start a race, pass the phone around or get everyone back on the same track.</p></header>
+:root{--blue:#8ae8f5;--ink:#090e17;--text:#f7f9ff;--muted:#c3ccdb;--line:#303b4e;--acid:#e1fb45;--tile:#121c29}
+*{box-sizing:border-box}
+body{background:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--text);margin:0;overflow-wrap:anywhere;text-wrap:pretty}
+.wrap{max-width:1160px;margin:auto;padding-inline:clamp(16px,5vw,54px)}
+h1,h2,p{margin:0}h1,h2{line-height:1.14;letter-spacing:-.037em;text-wrap:balance}
+h1{font-size:clamp(39px,7vw,76px);font-weight:950;font-style:italic;max-width:19ch}
+h2{font-size:clamp(23px,2.5vw,30px);font-weight:815}
+:lang(ja) h1,:lang(zh) h1,:lang(ko) h1{font-style:normal}
+:lang(ko){word-break:keep-all}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:white}
+a:focus-visible,select:focus-visible{outline:3px solid white;outline-offset:4px}
+p{color:var(--muted);max-width:73ch}
+p+p{margin-top:15px}
+strong{font-weight:750;color:white;hyphens:none} :lang(zh) strong,:lang(ja) strong{word-break:keep-all}
+header,footer,.topics,.language,.fallback{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:18px 0}
+header{border-bottom:1px solid var(--line)}
+.brand{font-size:25px;font-weight:1000;font-style:italic;letter-spacing:-.055em;line-height:1}
+.brand span,.kicker{color:var(--acid)}
+.brand:before{display:inline-block;content:'';width:26px;height:16px;background:repeating-conic-gradient(var(--acid) 0 25%,transparent 0 50%) 0 0/11px 11px;transform:skew(-16deg);margin:0 10px 1px 3px}
+.language{gap:5px 12px;font-size:15px;font-weight:650}
+.language[hidden],article[hidden],.fallback[hidden]{display:none}
+select{font:inherit;font-size:16px;color:white;background:var(--tile);border:1px solid #50627d;padding:8px 12px;min-height:44px;border-radius:7px;max-width:100%}
+.intro{padding-block:clamp(28px,5vw,55px) 23px;position:relative;isolation:isolate}
+.kicker{font-size:14px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;margin-bottom:14px}
+.lead{font-size:clamp(17px,2vw,21px);margin-top:16px;max-width:59ch}
+.topics{gap:6px;padding:0 0 26px}
+.topics a,.aside{display:inline-flex;align-items:center;min-height:44px;font-weight:680}
+.topics a{background:#182334;color:white;padding:8px 15px;font-size:16px;text-decoration:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.topics a:focus-visible,.topics a:hover{background:var(--acid);color:#0a1019}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,64px)}
+section{border-top:1px solid var(--line);padding:28px 0 36px;scroll-margin-top:14px}
+section h2{display:flex;gap:11px;align-items:baseline;margin-bottom:18px}
+.n{color:var(--blue);font-size:16px;font-variant-numeric:tabular-nums;font-weight:850;letter-spacing:0}
+.race{grid-column:1/-1;border-top:3px solid var(--acid)}
+.race .n,.directions strong:first-child{color:var(--acid)}
+.race>p{max-width:84ch}
+.directions{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0}
+.directions p{margin:0;padding:18px 21px;background:var(--tile);border-left:3px solid var(--blue);border-radius:0 10px 10px 0}
+.directions p+p{border-left-color:var(--acid)}
+.directions p:first-child strong:first-child{color:var(--blue)}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted);padding-bottom:42px}
+footer a,.fallback a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){.grid,.directions{grid-template-columns:1fr}.topics a{font-size:15px;padding:7px 12px}section{padding:24px 0}.intro{padding-top:28px}footer{gap:4px 16px}.directions{gap:10px}}
+@media(max-width:530px){.topics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.topics a{justify-content:center;text-align:center;grid-column:span 2;padding-inline:6px}.topics a:nth-child(-n+2){grid-column:span 3}}
+@media(max-width:480px){header{gap:14px}.language{width:100%;justify-content:space-between}.language select{flex:1;min-width:0}.wrap{padding-inline:18px}h1{font-size:clamp(35px,10vw,43px)}}
+</style></head>
+<body id="top"><div class="wrap">
+<header><div class="brand">METRO<span>KART</span></div>
+<label class="language" hidden><span id="langName">Language</span><select id="locale"><option value="en" lang="en">English</option><option value="zh-Hant" lang="zh-Hant">廣東話（香港）</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option></select></label>
+<nav aria-label="Languages" class="fallback"><a href="#help-en" lang="en">English</a><a href="#help-zh-Hant" lang="zh-Hant">廣東話（香港）</a><a href="#help-zh-Hans" lang="zh-Hans">简体中文</a><a href="#help-ja" lang="ja">日本語</a><a href="#help-ko" lang="ko">한국어</a><a href="#help-es" lang="es">Español</a><a href="#help-fr" lang="fr">Français</a></nav>
+</header>
 <main>
-<section><h2>Your first race</h2><p>Choose a driver and tap <strong>Quick Race</strong>. The 100cc Family setting helps you steer and keeps the kart moving. Slide the wheel left or right. Hold Drift through a bend, then let go when you see Release.</p>
-<p>For a gentler pace, choose <strong>50cc Chill</strong>. Use Practice in the garage to try the controls first.</p>
-<p>Solo Quick Race keeps a personal time for each driver, course, speed and set of assists on this device. If your target changes, check those settings.</p></section>
-<section><h2>Share one screen</h2><p>Tap <strong>Play Together</strong>, then <strong>Pass &amp; Play</strong>. Choose two to four players and hand the device to the person named on screen. Pick One race for short turns or Family Cup for three cities. Everyone gets a solo lap in each city.</p><p>Tied drivers earn the same points. Rematch keeps the group together for another round.</p></section>
-<section><h2>Find a nearby room</h2><ol><li>Use the same game version and connect everyone to the same trusted Wi-Fi network.</li><li>On each device, open Settings, then Privacy &amp; Security, then Local Network. Allow MetroKart to find other players.</li><li>Have one person host. Ask the other players to join the room with the matching code. Use nicknames you are comfortable sharing with nearby people.</li></ol><p>If the room stays hidden, leave and host again. Guest Wi-Fi can prevent devices from seeing each other. You can always play on one device without a network.</p></section>
-<section><h2>MetroKart Plus</h2><p>All ten cities, all 30 layouts and family play are included in the free game. Plus is an optional one-time purchase with neon lighting, extra music, gold trim, a driver crown and 200cc racing. You choose when to try the new settings.</p>
-<p>To restore Plus, open the gear in the garage and choose <strong>Grown-up settings</strong>. Complete the question and tap <strong>Restore purchases</strong> using the Apple Account that bought Plus. If you use Family Sharing, check that purchase sharing is enabled. If a request is waiting for approval, check with the family organizer before trying again.</p><p>Apple handles payments. For billing help, visit <a href="https://support.apple.com/billing">Apple’s billing support</a>.</p></section>
-<section id="contact"><h2>Still stuck?</h2><p>Ask a grown-up to email <a href="mailto:chkchkchkc@gmail.com?subject=MetroKart%20Support">chkchkchkc@gmail.com</a>. Include your device model, iOS or iPadOS version and what happened just before the problem. For a race issue, tell us the city and route.</p><p>Leave out passwords, payment details, room codes and children’s personal information.</p></section>
-</main>
-<footer>Updated 20 December 2026<a href="metrokart-privacy.html">Privacy policy</a></footer>
-</div></body></html>
+<article lang="en" id="help-en" data-label="Language">
+<div class="intro"><p class="kicker">Player support</p><h1>Ready for a lap?</h1><p class="lead">Pick a driver, find your friends or get back on the road. The Hong Kong tram wants a rematch.</p></div>
+<nav class="topics" aria-label="Player support"><a data-key="controls" href="#controls">Driving</a><a data-key="share" href="#share">One device</a><a data-key="wifi" href="#wifi">Wi-Fi</a><a data-key="plus" href="#plus">Plus</a><a data-key="contact" href="#contact">Contact</a></nav>
+<div class="grid">
+<section class="race" data-key="controls" id="controls"><h2><span class="n" aria-hidden="true">01</span>Your first lap</h2>
+<p>Choose a driver and tap <strong>Quick Race</strong>. <strong>100cc Family</strong> helps with steering and acceleration. For a gentler pace, choose <strong>50cc Chill</strong>. Try <strong>Practice</strong> in the garage to switch controls before you start.</p>
+<div class="directions">
+<p><strong>Tilt</strong> · Lean your device left or right. In a turn, hold a finger on the road to drift. Lift it when the boost is ready. To use a pickup, tap the item or give the road a short tap.</p>
+<p><strong>Wheel</strong> · Slide the wheel to steer. Hold <strong>Drift</strong> in a turn, then let go for a boost. Tap the item to use it. Time trials and shared-device turns have no items.</p>
+</div>
+<p>Solo targets are saved on this device for each driver, course, speed and set of assists. If your garage has <strong>Pins</strong>, finish in any position to earn a city pin. Finish the city’s three routes to light up all three marks.</p>
+</section>
+<section class="article" data-key="share" id="share"><h2><span class="n" aria-hidden="true">02</span>Pass it on</h2>
+<p>Open <strong>Play together</strong> and choose <strong>PASS &amp; PLAY</strong> for two to four drivers. Pick <strong>One race</strong> for a quick round or <strong>Family Cup</strong> for three cities. Everyone gets one solo lap in each city.</p>
+<p>Hand the device to the player named on screen. Tied drivers get the same points. Choose a rematch to keep the same group. No Wi-Fi is needed.</p>
+</section>
+<section class="article" data-key="wifi" id="wifi"><h2><span class="n" aria-hidden="true">03</span>Find a room</h2>
+<p>Use the same game version on every device and join the same trusted Wi-Fi network. In Settings, go to Privacy &amp; Security, then Local Network, and allow MetroKart.</p>
+<p>In <strong>Play together</strong>, one player hosts. Everyone else joins the room with the matching code. Choose a nickname you’re happy for nearby players to see.</p>
+<p>Can’t see the room? Leave and host again. Some guest networks keep devices apart. If the host leaves, return to the garage and set up a new room.</p>
+</section>
+<section class="article" data-key="plus" id="plus"><h2><span class="n" aria-hidden="true">04</span>MetroKart Plus</h2>
+<p>All 30 courses in ten cities, driving assists and group play are free. Plus is an optional one-time purchase with Neon Nights, extra music, gold trim, a crown and 200cc.</p>
+<p>To restore Plus, tap the gear in the garage and open <strong>Grown-up settings</strong>. Answer the question and tap <strong>Restore purchases</strong> with the Apple Account used for the purchase. For Family Sharing, check that purchase sharing is on.</p>
+<p>If the price doesn’t load, check your connection and try again. If a request is waiting, check with your family organizer first. Apple handles payment. <a class="aside" href="https://support.apple.com/billing">Get help with billing from Apple</a></p>
+</section>
+<section class="article" data-key="contact" id="contact"><h2><span class="n" aria-hidden="true">05</span>Still stuck?</h2>
+<p>Ask a grown-up to email <a href="mailto:chkchkchkc@gmail.com?subject=MetroKart%20Support">chkchkchkc@gmail.com</a>. Include your device model, iOS or iPadOS version and what happened just before the problem. For a race issue, include the city and route.</p>
+<p>Leave out passwords, payment details, room codes and children’s personal information.</p>
+</section>
+</div>
+<footer><a href="metrokart-privacy.html">Privacy policy</a><a href="#top">Back to top ↑</a><span>Updated 28 December 2026</span></footer></article>
+<article lang="zh-Hant" id="help-zh-Hant" data-label="語言">
+<div class="intro"><p class="kicker">玩家支援</p><h1>準備好鬥返轉未？</h1><p class="lead">揀好車手、叫齊人，叮叮仲等緊你再鬥一場！</p></div>
+<nav class="topics" aria-label="玩家支援"><a data-key="controls" href="#controls-zh-Hant">操控</a><a data-key="share" href="#share-zh-Hant">輪流玩</a><a data-key="wifi" href="#wifi-zh-Hant">Wi-Fi</a><a data-key="plus" href="#plus-zh-Hant">Plus</a><a data-key="contact" href="#contact-zh-Hant">聯絡</a></nav>
+<div class="grid">
+<section class="race" data-key="controls" id="controls-zh-Hant"><h2><span class="n" aria-hidden="true">01</span>第一圈點跑？</h2>
+<p>揀個車手，撳<strong>快賽</strong>。<strong>100cc 家庭</strong>會幫你轉彎同自動加速。想慢慢嚟就揀<strong>50cc 輕鬆</strong>。喺車房撳<strong>練習</strong>，可以先試吓邊種操控最啱你。</p>
+<div class="directions">
+<p><strong>傾斜</strong> · 部機向左傾就左轉，向右傾就右轉。入彎時撳住路面就可以飄移，儲夠力一放手就加速。執到道具，輕輕撳一下道具或者路面就用到。</p>
+<p><strong>軚盤</strong> · 用手指撥軚盤轉彎。入彎撳住<strong>飄移</strong>，放手就加速。撳道具就用到。計時賽同輪流玩都冇道具。</p>
+</div>
+<p>單人目標時間會按車手、賽道、速度同輔助設定分開儲喺部機度。車房有<strong>襟章</strong>嘅話，包尾衝線都有城市襟章！跑勻同一個城市三條賽道，三粒燈就會著晒。</p>
+</section>
+<section class="article" data-key="share" id="share-zh-Hant"><h2><span class="n" aria-hidden="true">02</span>邊個跑下一圈？</h2>
+<p>撳<strong>一齊玩</strong>，揀<strong>輪流玩</strong>，兩至四個人用同一部機就玩得。想快快脆脆就揀<strong>一場比賽</strong>，想鬥足三個城市就揀<strong>家庭盃</strong>。每人每個城市獨自跑一圈。</p>
+<p>睇住畫面個名交棒。同名次就攞同樣分數。想原班人馬再鬥過，揀再賽就得，全程都唔使連 Wi-Fi。</p>
+</section>
+<section class="article" data-key="wifi" id="wifi-zh-Hant"><h2><span class="n" aria-hidden="true">03</span>搵唔到間房？</h2>
+<p>大家用返同一個遊戲版本，連去同一個信得過嘅 Wi-Fi。喺「設定」入面撳「私隱與保安」，再撳「本機網絡」，畀 MetroKart 連線。</p>
+<p>入<strong>一齊玩</strong>，搵一個人開房，其他人跟住房間代碼加入。附近玩家會見到你個暱稱，記得揀個唔怕畀人睇嘅名。</p>
+<p>仲未見到間房？退出再開過。訪客 Wi-Fi 有時會隔開唔同裝置。房主走咗，返車房就可以再開房。</p>
+</section>
+<section class="article" data-key="plus" id="plus-zh-Hant"><h2><span class="n" aria-hidden="true">04</span>MetroKart Plus</h2>
+<p>十個城市、三十條賽道、駕駛輔助同多人玩法全部免費。Plus 可以一次過選購，加埋霓虹之夜、額外音樂、金邊、皇冠同 200cc。</p>
+<p>想還原 Plus，撳車房個齒輪，入<strong>家長設定</strong>。答完問題，用當初購買嘅 Apple 帳戶撳<strong>還原購買項目</strong>。用緊「家人共享」嘅話，睇吓開咗「購買項目共享」未。</p>
+<p>未出價錢？檢查網絡再試。等緊批准就先問吓家庭組織者。付款由 Apple 處理。<a class="aside" href="https://support.apple.com/billing">向 Apple 查詢付款問題</a></p>
+</section>
+<section class="article" data-key="contact" id="contact-zh-Hant"><h2><span class="n" aria-hidden="true">05</span>仲有問題？</h2>
+<p>搵位大人幫手寄電郵去 <a href="mailto:chkchkchkc@gmail.com?subject=MetroKart%20Support">chkchkchkc@gmail.com</a>，講低裝置型號、iOS 或 iPadOS 版本同出事前做緊乜。比賽有問題就加埋城市同賽道。</p>
+<p>唔好寫低密碼、付款資料、房間代碼或者小朋友嘅個人資料。</p>
+</section>
+</div>
+<footer><a href="metrokart-privacy.html">私隱政策（英文）</a><a href="#top">返到頁頂 ↑</a><span>2026 年 12 月 28 日更新</span></footer></article>
+<article lang="zh-Hans" id="help-zh-Hans" data-label="语言">
+<div class="intro"><p class="kicker">玩家支持</p><h1>准备好跑一圈了吗？</h1><p class="lead">选好车手，叫上朋友。香港的叮叮车还想跟你再比一场！</p></div>
+<nav class="topics" aria-label="玩家支持"><a data-key="controls" href="#controls-zh-Hans">驾驶</a><a data-key="share" href="#share-zh-Hans">共用设备</a><a data-key="wifi" href="#wifi-zh-Hans">Wi-Fi</a><a data-key="plus" href="#plus-zh-Hans">Plus</a><a data-key="contact" href="#contact-zh-Hans">联系</a></nav>
+<div class="grid">
+<section class="race" data-key="controls" id="controls-zh-Hans"><h2><span class="n" aria-hidden="true">01</span>跑完第一圈</h2>
+<p>选好车手，轻点<strong>快速比赛</strong>。<strong>100cc 家庭</strong>可以帮你转向并自动加速。想慢一点就选<strong>50cc 轻松</strong>。在车库点<strong>练习</strong>，先试试哪种操控更顺手。</p>
+<div class="directions">
+<p><strong>倾斜</strong> · 左右倾斜设备来转向。入弯时按住路面漂移，蓄满后松手加速。捡到道具后，轻点道具或路面即可使用。</p>
+<p><strong>方向盘</strong> · 滑动方向盘转向。过弯时按住<strong>漂移</strong>，松手加速。点一下道具即可使用。计时赛和轮流玩都没有道具。</p>
+</div>
+<p>单人目标时间保存在这台设备上，按车手、赛道、速度和辅助设置分别记录。如果车库里有<strong>徽章</strong>，只要冲过终点就能拿到城市徽章，最后一名也有！跑完同一座城市的三条赛道就能点亮全部标记。</p>
+</section>
+<section class="article" data-key="share" id="share-zh-Hans"><h2><span class="n" aria-hidden="true">02</span>下一圈轮到谁？</h2>
+<p>打开<strong>一起玩</strong>，选择<strong>轮流玩</strong>，两到四人就能共用一台设备。想速战速决就选<strong>单场比赛</strong>，想跑三座城市就选<strong>家庭杯</strong>。每位车手在每座城市单独跑一圈。</p>
+<p>按屏幕上的名字把设备传给下一位。并列的车手得分相同。再赛一场可以保留原班人马，全程无需 Wi-Fi。</p>
+</section>
+<section class="article" data-key="wifi" id="wifi-zh-Hans"><h2><span class="n" aria-hidden="true">03</span>加入附近的房间</h2>
+<p>大家使用同一版本的游戏，连到同一个可信的无线局域网。在“设置”中打开“隐私与安全性”，选择“本地网络”，允许 MetroKart 访问。</p>
+<p>进入<strong>一起玩</strong>，由一位玩家创建房间，其余玩家核对房间代码后加入。附近的玩家会看到你的昵称，请选一个方便公开的名字。</p>
+<p>找不到房间？退出后重新创建。某些访客网络会隔离设备。如果房主离开了，回到车库可以再开一个房间。</p>
+</section>
+<section class="article" data-key="plus" id="plus-zh-Hans"><h2><span class="n" aria-hidden="true">04</span>MetroKart Plus</h2>
+<p>十座城市的三十条赛道、驾驶辅助和多人玩法全部免费。Plus 是可选的一次性购买项目，包含霓虹之夜、额外音乐、金色装饰、皇冠和 200cc。</p>
+<p>如需恢复 Plus，轻点车库里的齿轮，打开<strong>家长设置</strong>。回答问题后，使用购买时的 Apple 账户轻点<strong>恢复购买</strong>。如果使用“家人共享”，请确认已打开“购买项目共享”。</p>
+<p>看不到价格？请检查网络后重试。如果请求正在等待批准，请先问问家庭组织者。付款由 Apple 处理。<a class="aside" href="https://support.apple.com/billing">联系 Apple 获取账单帮助</a></p>
+</section>
+<section class="article" data-key="contact" id="contact-zh-Hans"><h2><span class="n" aria-hidden="true">05</span>还需要帮助？</h2>
+<p>请家长发邮件到 <a href="mailto:chkchkchkc@gmail.com?subject=MetroKart%20Support">chkchkchkc@gmail.com</a>，写明设备型号、iOS 或 iPadOS 版本，以及遇到问题前做了什么。比赛中遇到问题，请附上城市和赛道。</p>
+<p>不要提供密码、付款信息、房间代码或儿童的个人信息。</p>
+</section>
+</div>
+<footer><a href="metrokart-privacy.html">隐私政策（英文）</a><a href="#top">回到顶部 ↑</a><span>更新于 2026 年 12 月 28 日</span></footer></article>
+<article lang="ja" id="help-ja" data-label="言語">
+<div class="intro"><p class="kicker">プレイヤーサポート</p><h1>もうひとっ走りする？</h1><p class="lead">香港のトラムが再戦を待ってるよ。走り方やみんなで遊ぶ方法をチェックしよう。</p></div>
+<nav class="topics" aria-label="プレイヤーサポート"><a data-key="controls" href="#controls-ja">操作</a><a data-key="share" href="#share-ja">1台で遊ぶ</a><a data-key="wifi" href="#wifi-ja">Wi-Fi</a><a data-key="plus" href="#plus-ja">Plus</a><a data-key="contact" href="#contact-ja">お問い合わせ</a></nav>
+<div class="grid">
+<section class="race" data-key="controls" id="controls-ja"><h2><span class="n" aria-hidden="true">01</span>最初の1周</h2>
+<p>ドライバーを選んで<strong>クイックレース</strong>をタップ。<strong>100cc ファミリー</strong>ならハンドル操作をアシストし、自動で加速します。ゆっくり走るなら<strong>50cc のんびり</strong>がおすすめ。ガレージの<strong>練習</strong>で操作方法を切り替えてみましょう。</p>
+<div class="directions">
+<p><strong>傾き</strong> では端末を左右に傾けて曲がります。カーブで路面を長押しするとドリフト。パワーがたまったら指を離してブースト！ アイテムを使うには、アイテムか路面を軽くタップします。</p>
+<p><strong>ハンドル</strong> では指でハンドルを動かして曲がります。カーブで<strong>ドリフト</strong>を長押しし、指を離すと加速します。アイテムはタップで使えます。タイムトライアルと交代プレイにはアイテムはありません。</p>
+</div>
+<p>ひとりで走るときの目標タイムは、ドライバー、コース、スピード、アシストの組み合わせごとに端末に保存されます。ガレージに<strong>ピン</strong>があれば、何位でも完走するとその街のピンが手に入ります。3コース走って、印を全部光らせよう。</p>
+</section>
+<section class="article" data-key="share" id="share-ja"><h2><span class="n" aria-hidden="true">02</span>次は誰の番？</h2>
+<p><strong>みんなで遊ぶ</strong>から<strong>交代プレイ</strong>を選ぶと、1台で2〜4人が遊べます。手軽に遊ぶなら<strong>1レース</strong>、3都市を巡るなら<strong>ファミリーカップ</strong>。ひとつの街につき、ひとりずつ1周走ります。</p>
+<p>画面に名前が出た人に端末を渡します。同じ順位ならポイントも同じです。再戦すれば同じメンバーで続けられます。Wi-Fi は不要です。</p>
+</section>
+<section class="article" data-key="wifi" id="wifi-ja"><h2><span class="n" aria-hidden="true">03</span>近くのルームに参加する</h2>
+<p>全員が同じバージョンのゲームを使い、同じ信頼できる Wi-Fi に接続します。「設定」で「プライバシーとセキュリティ」から「ローカルネットワーク」を開き、MetroKart を許可します。</p>
+<p><strong>みんなで遊ぶ</strong>でひとりがルームを作ります。ほかの人はコードが一致するルームに参加します。ニックネームは近くのプレイヤーに見えてもよいものを選んでください。</p>
+<p>見つからない場合はいったん退出し、ルームを作り直してください。ゲスト用 Wi-Fi では端末同士が通信できないことがあります。ホストが退出したら、ガレージに戻って新しいルームを作れます。</p>
+</section>
+<section class="article" data-key="plus" id="plus-ja"><h2><span class="n" aria-hidden="true">04</span>MetroKart Plus</h2>
+<p>10都市の全30コース、運転アシスト、みんなで遊ぶモードは無料です。買い切りの Plus では、ネオンナイト、追加の音楽、ゴールド装飾、王冠、200cc が楽しめます。</p>
+<p>復元はガレージの歯車から<strong>大人用の設定</strong>へ。質問に答え、購入時の Apple Account で<strong>購入を復元</strong>をタップします。ファミリー共有を使う場合は「購入アイテムの共有」を確認してください。</p>
+<p>価格が表示されないときは接続を確認してから再試行してください。承認待ちの場合は先にファミリー管理者に確認しましょう。お支払いは Apple が処理します。<a class="aside" href="https://support.apple.com/billing">Apple に請求について相談する</a></p>
+</section>
+<section class="article" data-key="contact" id="contact-ja"><h2><span class="n" aria-hidden="true">05</span>解決しないときは</h2>
+<p>大人の方から <a href="mailto:chkchkchkc@gmail.com?subject=MetroKart%20Support">chkchkchkc@gmail.com</a> までメールでご連絡ください。端末の機種、iOS または iPadOS のバージョン、問題が起きる直前の操作をお知らせください。レースの問題なら、街とコースもご記入ください。</p>
+<p>パスワード、お支払い情報、ルームコード、お子様の個人情報は送らないでください。</p>
+</section>
+</div>
+<footer><a href="metrokart-privacy.html">プライバシーポリシー（英語）</a><a href="#top">先頭に戻る ↑</a><span>2026年12月28日更新</span></footer></article>
+<article lang="ko" id="help-ko" data-label="언어">
+<div class="intro"><p class="kicker">플레이어 지원</p><h1>한 바퀴 더 달릴까요?</h1><p class="lead">홍콩 트램이 한 판 더 하재요! 조작법을 익히고 친구들과 함께 출발해 보세요.</p></div>
+<nav class="topics" aria-label="플레이어 지원"><a data-key="controls" href="#controls-ko">조작법</a><a data-key="share" href="#share-ko">기기 한 대</a><a data-key="wifi" href="#wifi-ko">Wi-Fi</a><a data-key="plus" href="#plus-ko">Plus</a><a data-key="contact" href="#contact-ko">문의</a></nav>
+<div class="grid">
+<section class="race" data-key="controls" id="controls-ko"><h2><span class="n" aria-hidden="true">01</span>첫 바퀴 달리기</h2>
+<p>드라이버를 고르고 <strong>빠른 레이스</strong>를 누르세요. <strong>100cc 가족</strong>에서는 방향을 잡도록 도와주고 자동으로 가속해요. 천천히 달리려면 <strong>50cc 여유롭게</strong> 모드를 고르세요. 차고의 <strong>연습</strong>에서 조작 방식을 바꿔 볼 수 있어요.</p>
+<div class="directions">
+<p><strong>기울기</strong> · 기기를 좌우로 기울여 방향을 바꾸세요. 코너에서 도로를 길게 누르면 드리프트가 시작돼요. 충전되면 손을 떼서 가속하세요. 아이템을 쓰려면 아이템이나 도로를 짧게 누르세요.</p>
+<p><strong>핸들</strong> · 손가락으로 핸들을 움직여 방향을 바꾸세요. 코너에서 <strong>드리프트</strong> 버튼을 길게 눌렀다가 놓으면 가속해요. 아이템은 눌러서 사용하세요. 타임 트라이얼과 돌려 하기에는 아이템이 없어요.</p>
+</div>
+<p>혼자 달릴 때의 목표 기록은 드라이버, 코스, 속도와 보조 설정에 따라 이 기기에 따로 저장돼요. 차고에 <strong>배지</strong> 메뉴가 있다면 꼴찌라도 완주하면 도시 배지를 받아요. 세 코스를 모두 달려 불을 세 개 다 켜 보세요.</p>
+</section>
+<section class="article" data-key="share" id="share-ko"><h2><span class="n" aria-hidden="true">02</span>다음은 누구 차례일까요?</h2>
+<p><strong>같이 하기</strong>에서 <strong>돌려 하기</strong>를 선택하면 2~4명이 함께 즐길 수 있어요. 짧게 즐기려면 <strong>한 경기</strong>, 세 도시를 달리려면 <strong>가족 컵</strong>을 고르세요. 도시마다 한 명씩 돌아가며 한 바퀴를 달려요.</p>
+<p>화면에 이름이 뜨면 그 사람에게 기기를 건네주세요. 공동 순위는 점수도 같아요. 재경기를 선택하면 같은 멤버로 계속 달릴 수 있어요. Wi-Fi는 필요 없어요.</p>
+</section>
+<section class="article" data-key="wifi" id="wifi-ko"><h2><span class="n" aria-hidden="true">03</span>근처 방에 참가하기</h2>
+<p>모두 같은 버전의 게임으로 신뢰할 수 있는 동일한 Wi-Fi에 연결하세요. 설정에서 ‘개인정보 보호 및 보안’을 열고 ‘로컬 네트워크’에서 MetroKart를 허용하세요.</p>
+<p><strong>같이 하기</strong>에서 한 명이 방을 만들고 나머지는 코드가 일치하는 방에 들어가세요. 근처 플레이어가 봐도 괜찮은 별명을 사용하세요.</p>
+<p>방이 보이지 않으면 나간 뒤 다시 만들어 보세요. 게스트용 Wi-Fi에서는 기기끼리 연결이 안 될 수 있어요. 방장이 나가면 차고로 돌아가 새 방을 만들 수 있어요.</p>
+</section>
+<section class="article" data-key="plus" id="plus-ko"><h2><span class="n" aria-hidden="true">04</span>MetroKart Plus</h2>
+<p>10개 도시의 30개 코스, 운전 보조 기능과 여럿이 함께 즐기는 모드는 무료예요. Plus는 한 번만 구입하면 네온 나이트, 추가 음악, 골드 장식, 왕관과 200cc를 이용할 수 있어요.</p>
+<p>차고의 톱니바퀴를 누르고 <strong>보호자 설정</strong>을 여세요. 질문에 답한 뒤 구입할 때 쓴 Apple 계정으로 <strong>구입 복원</strong>을 누르세요. 가족 공유를 쓴다면 구입 항목 공유가 켜져 있는지 확인하세요.</p>
+<p>가격이 안 보이면 연결을 확인하고 다시 시도하세요. 승인 대기 중이라면 먼저 가족 대표에게 문의하세요. 결제는 Apple에서 처리해요. <a class="aside" href="https://support.apple.com/billing">Apple에 청구 관련 문의하기</a></p>
+</section>
+<section class="article" data-key="contact" id="contact-ko"><h2><span class="n" aria-hidden="true">05</span>도움이 더 필요한가요?</h2>
+<p>보호자에게 <a href="mailto:chkchkchkc@gmail.com?subject=MetroKart%20Support">chkchkchkc@gmail.com</a> 주소로 이메일을 보내 달라고 하세요. 기기 모델, iOS 또는 iPadOS 버전과 문제가 생기기 직전에 한 일을 알려주세요. 레이스 중에 생긴 문제라면 도시와 코스도 적어 주세요.</p>
+<p>암호, 결제 정보, 방 코드, 어린이의 개인정보는 보내지 마세요.</p>
+</section>
+</div>
+<footer><a href="metrokart-privacy.html">개인정보 처리방침(영어)</a><a href="#top">맨 위로 ↑</a><span>2026년 12월 28일 업데이트</span></footer></article>
+<article lang="es" id="help-es" data-label="Idioma">
+<div class="intro"><p class="kicker">Ayuda para jugar</p><h1>¿Otra vuelta?</h1><p class="lead">El tranvía de Hong Kong pide la revancha. Elige piloto, reúne a tus amigos y vuelve a la pista.</p></div>
+<nav class="topics" aria-label="Ayuda para jugar"><a data-key="controls" href="#controls-es">Controles</a><a data-key="share" href="#share-es">Un dispositivo</a><a data-key="wifi" href="#wifi-es">Wifi</a><a data-key="plus" href="#plus-es">Plus</a><a data-key="contact" href="#contact-es">Contacto</a></nav>
+<div class="grid">
+<section class="race" data-key="controls" id="controls-es"><h2><span class="n" aria-hidden="true">01</span>Tu primera vuelta</h2>
+<p>Elige piloto y toca <strong>Carrera rápida</strong>. Con <strong>100cc Familiar</strong> tienes ayuda en la dirección y aceleración automática. ¿Prefieres ir con calma? Elige <strong>50cc Paseo</strong>. En el garaje, toca <strong>Practicar</strong> para probar los controles y cambiar de modo.</p>
+<div class="directions">
+<p><strong>Inclinación</strong> · Inclina el dispositivo a un lado o al otro para girar. En una curva, mantén pulsada la pista para derrapar. Cuando se cargue el turbo, suelta el dedo. Para usar un objeto, toca el objeto o da un toque breve en la pista.</p>
+<p><strong>Volante</strong> · Desliza el dedo sobre el volante. En una curva, mantén pulsado <strong>Derrape</strong> y suelta para acelerar. Toca un objeto para usarlo. No hay objetos en las contrarreloj ni en las partidas por turnos.</p>
+</div>
+<p>Tu tiempo a batir se guarda en este dispositivo para cada combinación de piloto, circuito, velocidad y ayudas. Si ves <strong>Insignias</strong> en el garaje, basta con cruzar la meta para ganar una insignia, aunque llegues en último lugar. Completa los tres circuitos de la ciudad para encender las tres luces.</p>
+</section>
+<section class="article" data-key="share" id="share-es"><h2><span class="n" aria-hidden="true">02</span>¿A quién le toca?</h2>
+<p>Entra en <strong>Jugar juntos</strong> y elige <strong>POR TURNOS</strong> para jugar entre dos y cuatro personas. Elige <strong>Una carrera</strong> para una ronda rápida o <strong>Copa familiar</strong> para visitar tres ciudades. Cada piloto da una vuelta en solitario en cada ciudad.</p>
+<p>Pasa el dispositivo a quien aparezca en pantalla. En caso de empate, los pilotos suman los mismos puntos. Pide la revancha para mantener el grupo. No hace falta wifi.</p>
+</section>
+<section class="article" data-key="wifi" id="wifi-es"><h2><span class="n" aria-hidden="true">03</span>Encuentra una sala</h2>
+<p>Todos los dispositivos deben tener la misma versión del juego y estar en la misma red wifi de confianza. En Ajustes, abre Privacidad y seguridad, entra en Red local y permite el acceso a MetroKart.</p>
+<p>En <strong>Jugar juntos</strong>, una persona crea la sala y el resto se une a la que tiene el mismo código. Elige un apodo que no te importe compartir con jugadores cercanos.</p>
+<p>Si la sala no aparece, sal y crea otra. Algunas redes para invitados aíslan los dispositivos entre sí. Si se va quien creó la sala, puedes volver al garaje y crear otra.</p>
+</section>
+<section class="article" data-key="plus" id="plus-es"><h2><span class="n" aria-hidden="true">04</span>MetroKart Plus</h2>
+<p>Los 30 circuitos en diez ciudades, las ayudas y los modos en grupo son gratuitos. Plus es una compra única opcional que añade Noches de neón, más música, adornos dorados, una corona y la categoría de 200 cc.</p>
+<p>Para recuperar Plus, toca el engranaje del garaje y abre <strong>Ajustes para adultos</strong>. Responde a la pregunta y toca <strong>Restaurar compras</strong> con la cuenta de Apple que usaste para comprar. Si usas En familia, comprueba que esté activada la opción de compartir compras.</p>
+<p>Si no aparece el precio, revisa la conexión y vuelve a intentarlo. Si falta la aprobación, consulta antes con quien organiza el grupo familiar. Apple gestiona los pagos. <a class="aside" href="https://support.apple.com/billing">Ayuda de Apple con la facturación</a></p>
+</section>
+<section class="article" data-key="contact" id="contact-es"><h2><span class="n" aria-hidden="true">05</span>¿Necesitas más ayuda?</h2>
+<p>Pide a una persona adulta que escriba a <a href="mailto:chkchkchkc@gmail.com?subject=MetroKart%20Support">chkchkchkc@gmail.com</a>. Indica el modelo de dispositivo, la versión de iOS o iPadOS y qué hiciste justo antes del problema. Si pasó durante una carrera, incluye la ciudad y el circuito.</p>
+<p>No envíes contraseñas, datos de pago, códigos de sala ni información personal de menores.</p>
+</section>
+</div>
+<footer><a href="metrokart-privacy.html">Política de privacidad (en inglés)</a><a href="#top">Volver arriba ↑</a><span>Actualizado el 28 de diciembre de 2026</span></footer></article>
+<article lang="fr" id="help-fr" data-label="Langue">
+<div class="intro"><p class="kicker">Aide aux pilotes</p><h1>On refait un tour ?</h1><p class="lead">Le tram de Hong Kong veut sa revanche ! Choisis ton pilote, retrouve tes amis et reprends la piste.</p></div>
+<nav class="topics" aria-label="Aide aux pilotes"><a data-key="controls" href="#controls-fr">Pilotage</a><a data-key="share" href="#share-fr">Un appareil</a><a data-key="wifi" href="#wifi-fr">Wi-Fi</a><a data-key="plus" href="#plus-fr">Plus</a><a data-key="contact" href="#contact-fr">Contact</a></nav>
+<div class="grid">
+<section class="race" data-key="controls" id="controls-fr"><h2><span class="n" aria-hidden="true">01</span>Ton premier tour</h2>
+<p>Choisis un pilote et touche <strong>Course rapide</strong>. En <strong>100cc Famille</strong>, tu profites de l’aide à la direction et de l’accélération automatique. Pour y aller doucement, choisis <strong>50cc Détente</strong>. Au garage, touche <strong>Essai</strong> pour essayer les commandes et changer de mode.</p>
+<div class="directions">
+<p><strong>Inclinaison</strong> · Incline l’appareil à gauche ou à droite pour tourner. Dans un virage, garde le doigt sur la piste pour déraper. Relâche quand le turbo est prêt. Pour utiliser un objet, touche-le ou fais un appui bref sur la piste.</p>
+<p><strong>Volant</strong> · Fais glisser le doigt sur le volant. Dans un virage, maintiens <strong>Dérapage</strong> puis relâche pour accélérer. Touche un objet pour l’utiliser. Il n’y a pas d’objets en contre-la-montre ni quand on joue à tour de rôle.</p>
+</div>
+<p>Ton temps à battre est enregistré sur cet appareil pour chaque combinaison de pilote, circuit, vitesse et aides. Si tu vois <strong>Badges</strong> au garage, franchis la ligne pour gagner un badge, même en dernière place ! Termine les trois circuits de la ville pour allumer les trois voyants.</p>
+</section>
+<section class="article" data-key="share" id="share-fr"><h2><span class="n" aria-hidden="true">02</span>À qui le tour ?</h2>
+<p>Dans <strong>Jouer ensemble</strong>, choisis <strong>À TOUR DE RÔLE</strong> pour jouer à deux, trois ou quatre. Choisis <strong>Une course</strong> pour une manche rapide ou <strong>Coupe famille</strong> pour visiter trois villes. Chaque pilote fait un tour en solo dans chaque ville.</p>
+<p>Passe l’appareil à la personne dont le nom s’affiche. En cas d’égalité, les pilotes gagnent autant de points. La revanche permet de garder le même groupe. Pas besoin de Wi-Fi.</p>
+</section>
+<section class="article" data-key="wifi" id="wifi-fr"><h2><span class="n" aria-hidden="true">03</span>Retrouver un salon</h2>
+<p>Tous les appareils doivent utiliser la même version du jeu et le même réseau Wi-Fi de confiance. Dans Réglages, ouvre Confidentialité et sécurité, puis Réseau local, et autorise MetroKart.</p>
+<p>Dans <strong>Jouer ensemble</strong>, une personne crée un salon. Les autres rejoignent celui qui porte le même code. Choisis un pseudo que les joueurs à proximité peuvent voir.</p>
+<p>Si le salon n’apparaît pas, quitte-le et crée-en un autre. Certains réseaux invités isolent les appareils. Si l’hôte s’en va, retourne au garage pour créer un nouveau salon.</p>
+</section>
+<section class="article" data-key="plus" id="plus-fr"><h2><span class="n" aria-hidden="true">04</span>MetroKart Plus</h2>
+<p>Les 30 circuits dans dix villes, les aides à la conduite et les modes à plusieurs sont gratuits. Plus est un achat unique facultatif qui ajoute Nuits néon, des musiques supplémentaires, des finitions dorées, une couronne et la catégorie 200 cm³.</p>
+<p>Pour récupérer Plus, touche l’engrenage au garage et ouvre <strong>Réglages pour adultes</strong>. Réponds à la question et touche <strong>Restaurer les achats</strong> avec le compte Apple utilisé pour l’achat. Si tu utilises le partage familial, vérifie que le partage des achats est activé.</p>
+<p>Si le prix ne s’affiche pas, vérifie ta connexion et réessaie. Si la demande attend une autorisation, consulte d’abord la personne qui organise le groupe familial. Apple gère les paiements. <a class="aside" href="https://support.apple.com/billing">Aide à la facturation d’Apple</a></p>
+</section>
+<section class="article" data-key="contact" id="contact-fr"><h2><span class="n" aria-hidden="true">05</span>Encore besoin d’aide ?</h2>
+<p>Demande à un adulte d’écrire à <a href="mailto:chkchkchkc@gmail.com?subject=MetroKart%20Support">chkchkchkc@gmail.com</a>. Précise le modèle de l’appareil, la version d’iOS ou d’iPadOS et ce qui s’est passé juste avant le problème. Pour une course, indique la ville et le circuit.</p>
+<p>N’envoie ni mot de passe, ni coordonnées bancaires, ni code de salon, ni renseignements personnels sur des enfants.</p>
+</section>
+</div>
+<footer><a href="metrokart-privacy.html">Politique de confidentialité (en anglais)</a><a href="#top">Retour en haut ↑</a><span>Mis à jour le 28 décembre 2026</span></footer></article>
+</main></div>
+<script>
+(()=>{
+ const picker=document.getElementById('locale')
+ const panels=Array.from(document.querySelectorAll('article'))
+ const good=new Set(panels.map(x=>x.lang))
+ function match(tag){
+   if(good.has(tag))return tag
+   if(/^(?:yue|zh-(?:hant|hk|mo|tw))(?:-|$)/i.test(tag))return 'zh-Hant'
+   if(/^zh(?:-|$)/i.test(tag))return 'zh-Hans'
+   const language=tag.toLowerCase().split('-')[0]
+   return good.has(language)?language:null
+ }
+ const url=new URL(location.href)
+ const anchor=url.hash.slice(1)
+ const known=panels.find(a=>a.id===anchor)
+ const preferred=[url.searchParams.get('lang'),known?.lang,...(navigator.languages||[]),navigator.language,'en'].filter(Boolean).map(match).find(Boolean)
+ function present(locale){
+   if(!good.has(locale))locale='en'
+   const selected=panels.find(panel=>panel.lang===locale)
+   for(const panel of panels){
+      panel.hidden=panel!==selected
+      for(const part of panel.querySelectorAll('section'))part.id=part.dataset.key+'-'+panel.lang
+   }
+   for(const part of selected.querySelectorAll('section'))part.id=part.dataset.key
+   for(const jump of selected.querySelectorAll('.topics a'))jump.href='#'+jump.dataset.key
+   document.getElementById('langName').textContent=selected.dataset.label
+   document.documentElement.lang=locale
+   document.title='MetroKart · '+selected.querySelector('.kicker').textContent
+   picker.value=locale
+ }
+ present(preferred)
+ document.querySelector('.language').hidden=false
+ document.querySelector('.fallback').hidden=true
+ if(anchor)document.getElementById(anchor)?.scrollIntoView()
+ picker.addEventListener('change',()=>{
+   present(picker.value)
+   if(location.protocol==='https:'||location.protocol==='http:'){
+     const next=new URL(location.href)
+     next.searchParams.set('lang',picker.value)
+     next.hash=''
+     history.replaceState(null,'',next)
+   }
+ })
+})()
+</script></body></html>
+
