@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RipGrain Support &amp; FAQ</title>
+  <title>RipGrain: Woodworking Cut List — Support &amp; FAQ</title>
   <style>
     :root {
+      color-scheme: light dark;
       --bg: #f3f7f9;
       --card: #e7eff4;
       --border: #d0dee7;
@@ -30,6 +31,7 @@
     .updated { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
     h2 { font-size: 18px; font-weight: 700; margin: 28px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
     p, li { font-size: 15px; margin-bottom: 12px; opacity: 0.92; }
+    ul { padding-left: 20px; margin-bottom: 16px; }
     a { color: var(--accent); text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
     .nav-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-size: 14px; color: var(--text-muted); }
@@ -39,19 +41,28 @@
   <div class="container">
     <a href="index.html" class="nav-back">&larr; Back to Overview</a>
     <h1>RipGrain Support &amp; FAQ</h1>
-    <div class="updated">RipGrain: Cut List &amp; Lumber</div>
+    <div class="updated">RipGrain: Woodworking Cut List &middot; Last updated: January 2027</div>
 
     <p>For help with RipGrain, email Ho Kit Cheung at <a href="mailto:chkchkchkc@gmail.com?subject=RipGrain%20Support">chkchkchkc@gmail.com</a> with your app version, device model, iOS version, and a brief description of the issue.</p>
 
-    <h2>RipGrain Features &amp; Lifetime Pro (One-Time Unlock)</h2>
-    <p><strong>App Features</strong> include saving projects, cut lists, and lumber records on your device using SwiftData.</p>
-    <p><strong>RipGrain Lifetime Pro</strong> (<code>io.github.fremxhk.ripgrain.lifetime</code>) is an optional, one-time, non-consumable purchase with a base price of $2.99 USD. The App Store displays your local price before purchase.</p>
+    <h2>Offline Woodworking Features</h2>
+    <p>RipGrain v3.0 is a 100% offline, deterministic woodworking app with zero account wall and an App Store privacy disclosure of <strong>Data Not Collected</strong>. Plan builds with:</p>
+    <ul>
+      <li>Cut-list optimization for sheet goods and dimensional stock.</li>
+      <li>Edge-banding calculations and schedules.</li>
+      <li>Saw-Fence step-by-step cut tracking during shop sessions.</li>
+      <li>Lumber and EMC (equilibrium moisture content) reference tools.</li>
+    </ul>
 
-    <h2>Cut Lists &amp; Lumber Records</h2>
-    <p>Keep project dimensions, cut lists, and lumber records together in RipGrain. Use Shop AI for on-device millwork guidance when Apple Intelligence is available, or use the Offline millwork guide.</p>
+    <h2>On-Device Storage, Widgets &amp; Live Activities</h2>
+    <p>Projects, cut lists, edge-banding plans, Saw-Fence progress, and lumber/EMC records are stored locally on your device using Apple <code>SwiftData</code>. Optional Home Screen Widgets and Saw-Fence Live Activities keep active cut lists and fence steps glanceable right from your Home Screen or Lock Screen, reading only your local on-device data.</p>
 
-    <h2>Restoring Your Purchase</h2>
-    <p>In RipGrain, tap <strong>Restore Purchases</strong> while signed in with the Apple Account you used for the original purchase.</p>
+    <h2>JSON Backup Export &amp; Import</h2>
+    <p>You can export your projects, cut lists, and lumber records to a JSON backup file saved to a location you control (such as Files or iCloud Drive), and import a JSON backup later to restore your workshop records.</p>
+
+    <h2>RipGrain Lifetime Pro &amp; Restoring Purchases</h2>
+    <p><strong>RipGrain Lifetime Pro</strong> (<code>io.github.fremxhk.ripgrain.lifetime</code>) is an optional, one-time, non-consumable purchase with a base price of $2.99 USD and Family Sharing enabled, processed via Apple StoreKit. The App Store displays your local price before purchase.</p>
+    <p>To restore your unlock on another device or after reinstalling, open RipGrain and tap <strong>Restore Purchases</strong> while signed in with the Apple Account used for the original purchase (or a Family Sharing member account).</p>
 
     <h2>Legal</h2>
     <p>Read the <a href="ripgrain-privacy.html">RipGrain Privacy Policy</a> and <a href="ripgrain-terms.html">RipGrain Terms of Use</a>.</p>
